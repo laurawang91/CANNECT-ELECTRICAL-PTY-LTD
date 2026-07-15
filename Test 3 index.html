@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cannect Electrical Pty Ltd — Level 2 ASP Electrician, Sydney NSW</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect x='4' y='4' width='192' height='192' rx='44' fill='%2316234A'/%3E%3Cpolygon points='108,17 25,117 83,117 75,183 175,83 117,83' fill='%23F2A93B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16234A;
+    --ink-2:#1C2D5A;
+    --ink-3:#233868;
+    --paper:#18285A;
+    --paper-2:#233868;
+    --steel:#7FA3E0;
+    --steel-light:#9DBCEA;
+    --amber:#F2A93B;
+    --slate:#C3CEE6;
+    --line:rgba(255,255,255,0.14);
+    --white:#FFFFFF;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--paper);
+    color:var(--white);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif;}
+  a{color:inherit;text-decoration:none;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(22,35,74,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(255,255,255,0.1);
+  }
+  .nav-wrap{
+    max-width:1180px; margin:0 auto; padding:18px 28px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .logo{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700; font-size:1.3rem; letter-spacing:0.02em;
+    color:var(--white);
+    display:flex; align-items:center; gap:13px;
+  }
+  .logo svg{width:42px; height:42px; flex-shrink:0;}
+  .logo .logo-electrical{color:var(--amber); font-weight:600;}
+  .footer-logo{
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    margin-bottom:10px;
+  }
+  .footer-logo svg{width:26px; height:26px;}
+  .footer-logo span{
+    font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:0.95rem;
+    color:rgba(255,255,255,0.75); letter-spacing:0.02em;
+  }
+  .footer-logo span b{color:var(--amber); font-weight:600;}
+  nav ul{list-style:none; display:flex; gap:32px;}
+  nav a{
+    color:rgba(255,255,255,0.75); font-size:0.92rem; font-weight:500;
+    transition:color 0.2s ease;
+  }
+  nav a:hover, nav a:focus-visible{color:var(--white); outline:none;}
+  .nav-cta{
+    background:var(--amber); color:var(--ink) !important;
+    padding:9px 18px; border-radius:2px; font-weight:600; font-size:0.88rem;
+  }
+  .nav-toggle{display:none;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:var(--ink);
+    color:var(--white);
+    position:relative;
+    overflow:hidden;
+    padding:88px 28px 100px;
+  }
+  .hero-wrap{
+    max-width:1180px; margin:0 auto;
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:40px;
+    align-items:center;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.78rem; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--amber);
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:22px;
+  }
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--amber);}
+  .hero h1{
+    font-size:clamp(2.4rem, 5vw, 3.6rem);
+    font-weight:700; line-height:1.08; letter-spacing:-0.01em;
+    margin-bottom:22px;
+  }
+  .hero h1 span{color:var(--amber);}
+  .hero p.lead{
+    font-size:1.08rem; color:rgba(255,255,255,0.72); max-width:46ch;
+    margin-bottom:34px;
+  }
+  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--amber); color:var(--ink);
+    padding:14px 26px; font-weight:600; font-size:0.95rem;
+    border-radius:2px; display:inline-block;
+    transition:transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-primary:hover, .btn-primary:focus-visible{
+    transform:translateY(-2px);
+    box-shadow:0 8px 20px rgba(242,169,59,0.25);
+    outline:none;
+  }
+  .btn-ghost{
+    border:1px solid rgba(255,255,255,0.25); color:var(--white);
+    padding:14px 26px; font-weight:500; font-size:0.95rem;
+    border-radius:2px; display:inline-block;
+    transition:border-color 0.15s ease, background 0.15s ease;
+  }
+  .btn-ghost:hover, .btn-ghost:focus-visible{
+    border-color:var(--white); background:rgba(255,255,255,0.06); outline:none;
+  }
+
+  /* signature connection diagram */
+  .connect-diagram{width:100%; height:auto;}
+  .connect-diagram .path{
+    fill:none; stroke:var(--amber); stroke-width:2.5;
+    stroke-dasharray:600; stroke-dashoffset:600;
+    animation:draw 2.2s ease forwards 0.3s;
+  }
+  .connect-diagram .path-dim{
+    fill:none; stroke:rgba(255,255,255,0.18); stroke-width:1.5; stroke-dasharray:4 6;
+  }
+  .connect-diagram .node{
+    fill:var(--ink); stroke:rgba(255,255,255,0.4); stroke-width:1.5;
+  }
+  .connect-diagram .node-fill{ fill:var(--amber); opacity:0; animation:fadein 0.4s ease forwards 2.3s; }
+  .connect-diagram text{
+    font-family:'JetBrains Mono',monospace; font-size:11px; fill:rgba(255,255,255,0.55);
+    letter-spacing:0.05em;
+  }
+  @keyframes draw{ to{ stroke-dashoffset:0; } }
+  @keyframes fadein{ to{ opacity:1; } }
+
+  section{padding:96px 28px;}
+  .section-wrap{max-width:1180px; margin:0 auto;}
+  .section-head{max-width:640px; margin-bottom:56px;}
+  .section-head .eyebrow{color:var(--steel); }
+  .section-head .eyebrow::before{background:var(--steel);}
+  .section-head h2{
+    font-size:clamp(1.7rem, 3vw, 2.3rem); font-weight:600; letter-spacing:-0.01em;
+    margin-bottom:14px;
+  }
+  .section-head p{color:var(--slate); font-size:1.02rem;}
+
+  /* ---------- ABOUT ---------- */
+  .about{background:var(--paper);}
+  .about-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:start;
+  }
+  .about-grid p{color:var(--slate); margin-bottom:16px; font-size:1.02rem;}
+  .credentials{
+    background:var(--ink-2); border:1px solid var(--line); border-radius:3px;
+    padding:28px;
+  }
+  .credentials h3{font-size:1rem; font-weight:600; margin-bottom:18px; color:var(--white);}
+  .cred-row{
+    display:flex; justify-content:space-between; padding:12px 0;
+    border-bottom:1px solid rgba(255,255,255,0.08); font-size:0.94rem;
+  }
+  .cred-row:last-child{border-bottom:none;}
+  .cred-row span:first-child{color:var(--slate);}
+  .cred-row span:last-child{font-weight:600; text-align:right; color:var(--white);}
+
+  /* ---------- SERVICES ---------- */
+  .services{background:var(--ink-2); color:var(--white);}
+  .services .section-head .eyebrow{color:var(--amber);}
+  .services .section-head .eyebrow::before{background:var(--amber);}
+  .services .section-head p{color:rgba(255,255,255,0.6);}
+  .service-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:1px;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.08);
+  }
+  .service-card{
+    background:var(--ink-2); padding:34px 30px;
+  }
+  .service-card .num{
+    font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--amber);
+    margin-bottom:14px; display:block;
+  }
+  .service-card h3{font-size:1.15rem; font-weight:600; margin-bottom:16px;}
+  .service-card ul{list-style:none;}
+  .service-card li{
+    font-size:0.94rem; color:rgba(255,255,255,0.72);
+    padding:9px 0; border-top:1px solid rgba(255,255,255,0.07);
+    padding-left:16px; position:relative;
+  }
+  .service-card li:first-of-type{border-top:none;}
+  .service-card li::before{
+    content:"›"; position:absolute; left:0; color:var(--amber);
+  }
+
+  /* ---------- WHY ---------- */
+  .why{background:var(--paper);}
+  .why-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:32px;}
+  .why-item{padding-top:20px; border-top:2px solid var(--steel);}
+  .why-item h3{font-size:1.02rem; font-weight:600; margin-bottom:8px;}
+  .why-item p{font-size:0.92rem; color:var(--slate);}
+
+  /* ---------- CONTACT ---------- */
+  .contact{
+    background:var(--ink); color:var(--white);
+    text-align:left;
+  }
+  .contact-wrap{
+    max-width:1180px; margin:0 auto;
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:60px; align-items:center;
+  }
+  .contact h2{font-size:clamp(1.8rem,3.4vw,2.5rem); font-weight:600; margin-bottom:18px; letter-spacing:-0.01em;}
+  .contact p.lead{color:rgba(255,255,255,0.68); max-width:44ch; margin-bottom:32px; font-size:1.02rem;}
+  .contact-card{
+    background:var(--ink-2); border:1px solid rgba(255,255,255,0.1);
+    border-radius:3px; padding:34px;
+  }
+  .contact-row{display:flex; flex-direction:column; gap:6px; padding:16px 0; border-bottom:1px solid rgba(255,255,255,0.08);}
+  .contact-row:last-child{border-bottom:none; padding-bottom:0;}
+  .contact-row .label{font-family:'JetBrains Mono',monospace; font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; color:rgba(255,255,255,0.45);}
+  .contact-row .value{font-size:1.05rem; font-weight:500;}
+  .contact-row a.value:hover{color:var(--amber);}
+
+  footer{
+    background:var(--ink); border-top:1px solid rgba(255,255,255,0.08);
+    padding:26px 28px; text-align:center;
+  }
+  footer p{color:rgba(255,255,255,0.4); font-size:0.85rem;}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:900px){
+    nav ul{display:none;}
+    .hero-wrap{grid-template-columns:1fr;}
+    .about-grid{grid-template-columns:1fr;}
+    .service-grid{grid-template-columns:1fr;}
+    .why-grid{grid-template-columns:1fr 1fr; row-gap:28px;}
+    .contact-wrap{grid-template-columns:1fr;}
+  }
+  @media (max-width:520px){
+    section{padding:64px 20px;}
+    .hero{padding:56px 20px 72px;}
+    .why-grid{grid-template-columns:1fr;}
+    .hero-ctas{flex-direction:column;}
+    .hero-ctas a{text-align:center;}
+  }
+
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--amber); outline-offset:2px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div class="logo">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="4" y="4" width="192" height="192" rx="44" fill="#F2A93B"/>
+        <polygon points="108,17 25,117 83,117 75,183 175,83 117,83" fill="#16234A"/>
+      </svg>
+      CANNECT<span class="logo-electrical">&nbsp;ELECTRICAL</span>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#why">Why Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a href="mailto:canliao@icloud.com" class="nav-cta">Get a Quote</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-wrap">
+    <div>
+      <div class="eyebrow">Level 2 ASP Accredited · Sydney, NSW</div>
+      <h1>The trusted <span>connection</span><br>between your property<br>and the grid.</h1>
+      <p class="lead">Cannect Electrical is a Sydney-based Level 2 licensed electrician handling everything from network service connections to full home and business wiring, solar and battery installs.</p>
+      <div class="hero-ctas">
+        <a href="mailto:canliao@icloud.com" class="btn-primary">Get a Free Quote</a>
+        <a href="#services" class="btn-ghost">View Services</a>
+      </div>
+    </div>
+    <div>
+      <svg class="connect-diagram" viewBox="0 0 460 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram showing a connection line from the network to a property">
+        <line x1="70" y1="70" x2="70" y2="250" class="path-dim"/>
+        <line x1="390" y1="70" x2="390" y2="250" class="path-dim"/>
+        <path class="path" d="M70,90 C 70,140 160,120 230,160 C 300,200 390,180 390,230"/>
+        <circle cx="70" cy="90" r="7" class="node"/>
+        <circle cx="70" cy="90" r="3" class="node-fill"/>
+        <circle cx="390" cy="230" r="7" class="node"/>
+        <circle cx="390" cy="230" r="3" class="node-fill"/>
+        <text x="30" y="60">NETWORK</text>
+        <text x="335" y="270">PROPERTY</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="section-wrap about-grid">
+    <div>
+      <div class="section-head" style="margin-bottom:24px;">
+        <div class="eyebrow">About</div>
+        <h2>Licensed, accredited, and based right here in Sydney.</h2>
+      </div>
+      <p>Cannect Electrical Pty Ltd is a Sydney-based electrical contractor operating under a Level 2 Accredited Service Provider (ASP) licence — the accreditation required to work on the connection between a property and the NSW electricity network.</p>
+      <p>Beyond network connection work, we're a fully licensed electrical contractor covering residential and commercial jobs across Sydney, along with solar panel and battery storage installation for homes and small businesses looking to cut power costs and improve energy resilience.</p>
+    </div>
+    <div class="credentials">
+      <h3>At a glance</h3>
+      <div class="cred-row"><span>Licence type</span><span>Level 2 ASP + Electrical Licence</span></div>
+      <div class="cred-row"><span>Service area</span><span>Sydney, NSW</span></div>
+      <div class="cred-row"><span>Work covered</span><span>Residential · Commercial</span></div>
+      <div class="cred-row"><span>Specialty</span><span>Network Connections, Solar &amp; Battery</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="section-wrap">
+    <div class="section-head">
+      <div class="eyebrow">Services</div>
+      <h2>Everything from the street pole to the switchboard.</h2>
+      <p>As a Level 2 licensed electrician, Cannect can legally carry out network-side connection work that a standard electrician cannot — on top of the full range of general electrical, solar and battery work.</p>
+    </div>
+    <div class="service-grid">
+      <div class="service-card">
+        <span class="num">01 / Network Connection (Level 2 ASP)</span>
+        <h3>Grid Connection Work</h3>
+        <ul>
+          <li>New service connections &amp; disconnections</li>
+          <li>Overhead &amp; underground service line installation and repair</li>
+          <li>Point of attachment (POA) repairs &amp; defect notice rectification</li>
+          <li>Metering equipment installation &amp; upgrades, incl. smart meters</li>
+          <li>Single-phase to three-phase upgrades</li>
+          <li>Private power pole installation &amp; replacement</li>
+          <li>Temporary builder's supply connections</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <span class="num">02 / General Electrical</span>
+        <h3>Residential &amp; Commercial</h3>
+        <ul>
+          <li>House and commercial fit-out wiring</li>
+          <li>Switchboard upgrades &amp; safety switch installation</li>
+          <li>Lighting installation and design</li>
+          <li>Power point and circuit installation</li>
+          <li>Electrical fault finding &amp; repairs</li>
+          <li>Safety inspections &amp; compliance certificates</li>
+          <li>Emergency electrical callouts</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <span class="num">03 / Renewable Energy</span>
+        <h3>Solar &amp; Battery</h3>
+        <ul>
+          <li>Solar panel system installation</li>
+          <li>Home &amp; small business battery storage installation</li>
+          <li>Solar system upgrades and fault repairs</li>
+          <li>Solar metering coordination</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="section-wrap">
+    <div class="section-head">
+      <div class="eyebrow">Why Cannect</div>
+      <h2>Straightforward, compliant, accountable work.</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-item">
+        <h3>Level 2 accredited</h3>
+        <p>Authorised to work directly on the network connection — not every electrician can.</p>
+      </div>
+      <div class="why-item">
+        <h3>Sydney-based</h3>
+        <p>Local knowledge of Ausgrid and Endeavour Energy requirements across the Sydney area.</p>
+      </div>
+      <div class="why-item">
+        <h3>One point of contact</h3>
+        <p>From quote to compliance certificate, you deal with the same person throughout.</p>
+      </div>
+      <div class="why-item">
+        <h3>Clear, upfront quotes</h3>
+        <p>No surprises on scope or price before work begins.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact-wrap">
+    <div>
+      <h2>Get in touch.</h2>
+      <p class="lead">Whether it's a network connection, a rewire, or a solar quote — send through what you need and we'll come back with a clear scope and price.</p>
+      <a href="mailto:canliao@icloud.com" class="btn-primary">Email Cannect Electrical</a>
+    </div>
+    <div class="contact-card">
+      <div class="contact-row">
+        <span class="label">Email</span>
+        <a class="value" href="mailto:canliao@icloud.com">canliao@icloud.com</a>
+      </div>
+      <div class="contact-row">
+        <span class="label">Service Area</span>
+        <span class="value">Sydney, NSW</span>
+      </div>
+      <div class="contact-row">
+        <span class="label">Licence</span>
+        <span class="value">Level 2 ASP Electrician</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="4" y="4" width="192" height="192" rx="44" fill="#F2A93B"/>
+      <polygon points="108,17 25,117 83,117 75,183 175,83 117,83" fill="#16234A"/>
+    </svg>
+    <span>CANNECT <b>ELECTRICAL</b></span>
+  </div>
+  <p>© 2026 Cannect Electrical Pty Ltd. Level 2 ASP Accredited Electrical Contractor, Sydney NSW.</p>
+</footer>
+
+</body>
+</html>
